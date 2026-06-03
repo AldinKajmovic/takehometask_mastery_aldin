@@ -1,9 +1,9 @@
 # Document Processing System
 
-A full-stack document-processing application that ingests **PDF, image (PNG/JPG/JPEG), CSV and TXT** files, extracts structured data (supplier, document number, dates, totals, line items, etc.), validates it, and exposes a dashboard for review and confirmation.
+A full-stack document-processing application that takes **PDF, image (PNG/JPG/JPEG), CSV and TXT** files, extracts structured data (supplier, document number, dates, totals, line items, etc.), validates it and exposes a dashboard for review and confirmation.
 
 - **Backend** — Node.js / Express 5, MongoDB (Mongoose), JWT auth with refresh-token rotation, OCR via Tesseract.js, PDF parsing via pdf-parse.
-- **Frontend** — Angular 18 (standalone components, signals), served by nginx in production.
+- **Frontend** — Angular 18 served by nginx in production.
 - **Deployment** — Docker Compose for local development.
 
 For the full API contract, request/response shapes, validation rules, status workflow and frontend architecture see [`documentation.md`](./documentation.md).
@@ -104,4 +104,4 @@ npm start            # ng serve on http://localhost:3100
 - **Extractors** — PDF (`pdf-parse`), images (`tesseract.js` OCR with `sharp` preprocessing), CSV (`csv-parse`), TXT (regex parser).
 - **Validation** — required-field checks, total-vs-(subtotal+tax-discount) reconciliation, line-item math, duplicate-document-number detection.
 - **Rate limiting** — per-route via `express-rate-limit`.
-- **Hardening** — `helmet`, magic-byte file-type verification, file-size + body-size caps, `trust proxy` for correct client IPs behind nginx/Cloud Run.
+- **Hardening** — `helmet.js`, magic-byte file-type verification, file-size + body-size caps, `trust proxy` for correct client IPs behind nginx/Cloud Run.
